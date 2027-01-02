@@ -1,0 +1,16 @@
+# Asset criticality lookup (Phase 4 enrichment) - clinic SIEM
+#
+# Maps a source host or sensor (lowercased host.name / observer.name) to a criticality
+# tier, applied in 90-es-out.conf so every normalized event carries [host][criticality].
+# Kibana SOC dashboards and detection rules use it to prioritise alerts on high-value assets.
+#
+# Tiers:  critical > high > medium > low   (a host with no entry falls back to "unrated")
+#
+# DC01 is also tagged inline in 10-windows.conf; the es-out translate runs with
+# override => false, so that inline value is never changed here.
+
+"dc01":  "high"      # Windows Active Directory domain controller - identity, DNS, authentication
+"srv01": "high"      # Ubuntu application / file server - clinic application data
+"fw01":  "high"      # pfSense firewall + Suricata IDS sensor - segmentation and perimeter
+"ws01":  "medium"    # clinician / analyst workstation
+"elk01": "low"       # SIEM collector - monitored, but not a clinic service asset
